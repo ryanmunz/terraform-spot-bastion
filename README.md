@@ -9,6 +9,14 @@ This project uses Terraform to deploy a bastion host using AWS Spot pricing disc
 This stands up a single AWS spot instance using ASGs whenever the price is below a chosen value. The instance automatically updates the spot-bastion.${var.env}.local CNAME using user_data scripting.
 The terraform exports variables suitable for another module to point your DNS infrastructure at the local domain, or for you to update your infrastructure manually (ex: with a pfSense domain override)
 
+AWS can give you a score as to how likely your spot capacity request is likely to succeed. Note, this functionality is unavailable in some regions.
+```bash
+#!/bin/bash -xe
+aws ec2 get-spot-placement-scores \
+  --target-capacity 1 \
+  --instance-types t4g.nano t3.nano t3a.nano
+```
+
 ### Components:
 
 - AWS Launch Template: Configures the spot instance with appropriate security settings and user data
