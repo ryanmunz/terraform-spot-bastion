@@ -23,7 +23,7 @@ variable "image_id" {
   description = "AMI ID for your host, tested with Amazon Linux 2023"
   type        = string
 }
-# Below is set assuming a t4g.nano in eu-central-2 (Spain)
+# Below is set assuming a t4g.nano in eu-south-2 (Spain)
 # This AMI must have the aws cli command. Amazon Linux 2023 is prefered
 variable "instance_type" {
   description = "Instance type to use, must be compatible with AMI ID. Defaults to t4g.nano"
